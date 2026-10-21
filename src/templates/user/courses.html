@@ -59,6 +59,7 @@
                             <div id="coursesGrid" class="grid lg:grid-cols-3 sm:grid-cols-1 gap-5">
                                 {% for course in courses %}
                                     <a href="{% url 'course-details' course.id %}"
+                                       target="_blank"
                                        class="course-card border p-3 min-w-96 flex flex-col">
                                         <div class="card flex-grow">
                                             <div class="card-body flex flex-col h-full space-y-3">
@@ -84,14 +85,6 @@
                                             </div>
                                         </main>
 
-                                        <script src="{% static 'js/dashboard.js' %}"></script>
-                                        <script src="{% static 'js/sidebarmenu.js' %}"></script>
-                                        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
-                                        <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
-                                        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
-                                        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
-                                        <script src="{% static 'js/shadcn-table.js' %}"></script>
-
                                         <script>
                                         function filterCourses() {
                                             const searchInput = document.getElementById("searchInput").value.toLowerCase();
@@ -107,5 +100,13 @@
                                             });
                                         }
                                         </script>
+
+                                        <script src="{% static 'js/dashboard.js' %}"></script>
+                                        <script src="{% static 'js/sidebarmenu.js' %}"></script>
+                                        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
+                                        <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
+                                        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
+                                        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
+                                        <script src="{% static 'js/shadcn-table.js' %}"></script>
                                     </body>
                                 </html>

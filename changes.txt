@@ -12,6 +12,9 @@ Admin Portal:
 2. The offered by part is not working in edit course part.
 3. Manage dashboard - charts, graphs
 
+User Portal:
+1. Search function in course section not working
+
 To be done:
 1. Content-Based Recommendation (Matching Users with Institutions & Courses)
  - Recommend institutions and courses based on user preferences (e.g., province, affiliation, past interactions).
