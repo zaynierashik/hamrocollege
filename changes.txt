@@ -14,6 +14,7 @@ Admin Portal:
 
 User Portal:
 1. Search function in course section not working
+2. Account session not found in header in course and institution section
 
 To be done:
 1. Content-Based Recommendation (Matching Users with Institutions & Courses)

@@ -161,161 +161,157 @@
                         </div>
                     </main>
 
-                    <!-- Admission Form -->
-                    <main class="h-full overflow-y-auto max-w-full pt-[6px] hidden"
-                          id="admissions-form">
-                        <div class="container full-container py-5 flex flex-col gap-6">
-                            <div class="bg-white border border-slate-200 rounded-xs p-5 shadow-sm relative">
-                                <div class="card-body flex flex-col gap-6">
-                                    <form action="{% url 'send-application' %}" method="post">
-                                        {% csrf_token %}
+                    <button id="application-dialog-open"
+                            type="button"
+                            class="fixed bottom-6 right-6 z-40 flex h-10 w-10 items-center justify-center rounded-xs bg-slate-800 text-white shadow-lg transition hover:bg-slate-700 focus:outline-none focus:ring-2 focus:ring-slate-400 focus:ring-offset-2"
+                            aria-label="Open application form"
+                            aria-controls="application-dialog"
+                            aria-expanded="false">
+                        <i class="bx bx-comment-detail text-xl" aria-hidden="true"></i>
+                    </button>
+                    <div id="application-dialog"
+                         class="fixed inset-0 z-50 hidden items-end justify-end p-4 sm:p-6"
+                         role="dialog"
+                         aria-modal="true"
+                         aria-labelledby="application-dialog-title">
+                        <div class="application-dialog-backdrop absolute inset-0"
+                             data-application-dialog-close></div>
+                        <div class="application-dialog relative max-h-[calc(100vh-2rem)] w-full max-w-md overflow-y-auto rounded-xs bg-white shadow-2xl sm:max-h-[calc(100vh-3rem)]">
+                            <div class="flex items-center justify-between border-b border-slate-200 px-5 py-3">
+                                <h2 id="application-dialog-title"
+                                    class="text-sm font-semibold text-slate-700">Fill an application</h2>
+                                <button data-application-dialog-close
+                                        type="button"
+                                        class="studio-modal-close">
+                                    <i class="bx bx-x"></i>
+                                </button>
+                            </div>
+                            <div class="p-5">
+                                <form action="{% url 'send-application' %}" method="post">
+                                    {% csrf_token %}
+                                    <div class="space-y-4">
                                         <div>
-                                            <svg id="back-button"
-                                                 xmlns="http://www.w3.org/2000/svg"
-                                                 fill="none"
-                                                 viewBox="0 0 24 24"
-                                                 stroke-width="1.5"
-                                                 stroke="currentColor"
-                                                 class="cursor-pointer size-6 p-1 rounded-xs absolute -top-2 right-6 bg-gray-700 text-white dark:bg-white dark:text-gray-700">
-                                                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18 18 6M6 6l12 12" />
-                                            </svg>
-                                            <div>
-                                                <label for="name"
-                                                       class="block mb-2 text-sm font-medium text-gray-700">Name <span class="text-red-600">*</span></label>
-                                                <div class="relative mb-6">
-                                                    <div class="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none">
-                                                        <svg class="w-4 h-4 text-gray-500"
-                                                             xmlns="http://www.w3.org/2000/svg"
-                                                             fill="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                            <path fill-rule="evenodd" d="M7.5 6a4.5 4.5 0 1 1 9 0 4.5 4.5 0 0 1-9 0ZM3.751 20.105a8.25 8.25 0 0 1 16.498 0 .75.75 0 0 1-.437.695A18.683 18.683 0 0 1 12 22.5c-2.786 0-5.433-.608-7.812-1.7a.75.75 0 0 1-.437-.695Z" clip-rule="evenodd" />
-                                                        </svg>
-                                                    </div>
-                                                    <input type="text"
-                                                           value="{{ user.name }}"
-                                                           name="name"
-                                                           id="name"
-                                                           class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 py-[10px] bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700"
-                                                           style="padding-left: 33px"
-                                                           placeholder="John Doe"
-                                                           required />
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label for="email"
-                                                       class="block mb-2 text-sm font-medium text-gray-700">Email Address <span class="text-red-600">*</span></label>
-                                                <div class="relative mb-6">
-                                                    <div class="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none">
-                                                        <svg class="w-4 h-4 text-gray-500"
-                                                             xmlns="http://www.w3.org/2000/svg"
-                                                             viewBox="0 0 24 24"
-                                                             fill="currentColor">
-                                                            <path d="M1.5 8.67v8.58a3 3 0 0 0 3 3h15a3 3 0 0 0 3-3V8.67l-8.928 5.493a3 3 0 0 1-3.144 0L1.5 8.67Z" />
-                                                            <path d="M22.5 6.908V6.75a3 3 0 0 0-3-3h-15a3 3 0 0 0-3 3v.158l9.714 5.978a1.5 1.5 0 0 0 1.572 0L22.5 6.908Z" />
-                                                        </svg>
-                                                    </div>
-                                                    <input type="email"
-                                                           value="{{ user.email }}"
-                                                           name="email"
-                                                           id="email"
-                                                           class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 py-[10px] bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700"
-                                                           style="padding-left: 33px"
-                                                           placeholder="john@example.com"
-                                                           required />
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label for="phone"
-                                                       class="block mb-2 text-sm font-medium text-gray-700">Phone <span class="text-red-600">*</span></label>
-                                                <div class="relative mb-6">
-                                                    <div class="absolute inset-y-0 start-0 flex items-center ps-2.5 pointer-events-none">
-                                                        <svg class="w-4 h-4 text-gray-500"
-                                                             xmlns="http://www.w3.org/2000/svg"
-                                                             fill="currentColor"
-                                                             viewBox="0 0 24 24">
-                                                            <path fill-rule="evenodd" d="M1.5 4.5a3 3 0 0 1 3-3h1.372c.86 0 1.61.586 1.819 1.42l1.105 4.423a1.875 1.875 0 0 1-.694 1.955l-1.293.97c-.135.101-.164.249-.126.352a11.285 11.285 0 0 0 6.697 6.697c.103.038.25.009.352-.126l.97-1.293a1.875 1.875 0 0 1 1.955-.694l4.423 1.105c.834.209 1.42.959 1.42 1.82V19.5a3 3 0 0 1-3 3h-2.25C8.552 22.5 1.5 15.448 1.5 6.75V4.5Z" clip-rule="evenodd" />
-                                                        </svg>
-                                                    </div>
-                                                    <input type="number"
-                                                           name="phone"
-                                                           id="phone"
-                                                           class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 py-[10px] bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700"
-                                                           style="padding-left: 33px"
-                                                           placeholder="XXX XXX XXXX"
-                                                           required />
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label for="institution"
-                                                       class="block mb-2 text-sm font-medium text-gray-700">Institution <span class="text-red-600">*</span></label>
-                                                <div class="relative mb-6">
-                                                    <select id="institution"
-                                                            name="institution"
-                                                            class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700">
-                                                        <option value="" selected>Choose an institution</option>
-                                                        {% for institution in institutions %}
-                                                            <option value="{{ institution.id }}">{{ institution.name }}</option>
-                                                        {% endfor %}
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label for="program"
-                                                       class="block mb-2 text-sm font-medium text-gray-700">Interested Program <span class="text-red-600">*</span></label>
-                                                <div class="relative mb-6">
-                                                    <select id="program"
-                                                            name="program"
-                                                            class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700">
-                                                        <option value="" selected>Choose an academic program</option>
-                                                    </select>
-                                                </div>
-                                            </div>
-                                            <div>
-                                                <label for="query" class="block mb-2 text-sm/6 font-medium text-gray-900">Query [If Any]</label>
-                                                <div class="mb-6">
-                                                    <textarea name="query"
-                                                              id="query"
-                                                              rows="3"
-                                                              class="block w-full rounded-xs px-3 py-1.5 text-base bg-transparent text-gray-900 outline outline-1 -outline-offset-1 outline-gray-300 placeholder:text-gray-400 sm:text-sm/6"></textarea>
-                                                </div>
+                                            <label for="name" class="studio-label studio-label-required">Name</label>
+                                            <input type="text"
+                                                   name="name"
+                                                   id="name"
+                                                   class="studio-input"
+                                                   placeholder="John Doe"
+                                                   value="{{ user.name }}"
+                                                   required />
+                                        </div>
+                                        <div>
+                                            <label for="email" class="studio-label studio-label-required">Email</label>
+                                            <input type="email"
+                                                   name="email"
+                                                   id="email"
+                                                   class="studio-input"
+                                                   placeholder="john@example.com"
+                                                   value="{{ user.email }}"
+                                                   required />
+                                        </div>
+                                        <div>
+                                            <label for="phone" class="studio-label studio-label-required">Phone</label>
+                                            <input type="tel"
+                                                   name="phone"
+                                                   id="phone"
+                                                   class="studio-input"
+                                                   placeholder="+977 9876543210"
+                                                   value="{{ user.phone }}"
+                                                   required />
+                                        </div>
+                                        <div>
+                                            <label for="institution"
+                                                   class="block mb-2 text-sm font-medium text-gray-700">Institution <span class="text-red-600">*</span></label>
+                                            <div class="relative mb-6">
+                                                <select id="institution"
+                                                        name="institution"
+                                                        class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700">
+                                                    <option value="" selected>Choose an institution</option>
+                                                    {% for institution in institutions %}
+                                                        <option value="{{ institution.id }}">{{ institution.name }}</option>
+                                                    {% endfor %}
+                                                </select>
                                             </div>
                                         </div>
-                                        <div class="mb-4">
-                                            <button type="submit"
-                                                    class="tracking-wide py-2.5 px-4 bg-gradient-to-tr from-indigo-600 to-violet-600 hover:bg-gradient-to-tr hover:from-indigo-700 hover:to-violet-700 text-white w-full transition ease-in duration-200 text-center text-sm font-medium shadow-md focus:outline-none focus:ring-2 focus:ring-offset-2 rounded-xs">Send Application</button>
+                                        <div>
+                                            <label for="program"
+                                                   class="block mb-2 text-sm font-medium text-gray-700">Interested Program <span class="text-red-600">*</span></label>
+                                            <div class="relative mb-6">
+                                                <select id="program"
+                                                        name="program"
+                                                        class="border border-gray-400 text-sm rounded-xs block w-full p-2.5 bg-transparent text-gray-700 focus:border-gray-700 focus:ring-0 outline-none transition-all duration-700">
+                                                    <option value="" selected>Choose an academic program</option>
+                                                </select>
+                                            </div>
                                         </div>
-                                    </form>
-                                </div>
+                                        <div>
+                                            <label for="query" class="studio-label">Query [If Any]</label>
+                                            <textarea name="query" id="query" rows="3" class="studio-input"></textarea>
+                                        </div>
+                                    </div>
+                                    <div class="mt-5">
+                                        <button type="submit" class="studio-btn studio-btn-primary w-full">Apply</button>
+                                    </div>
+                                </form>
                             </div>
                         </div>
-                    </main>
-                </div>
+                    </div>
+                </main>
             </div>
-        </main>
+        </div>
+    </main>
 
-        <script src="{% static 'js/dashboard.js' %}"></script>
-        <script src="{% static 'js/sidebarmenu.js' %}"></script>
-        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
-        <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
-        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
-        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
-        <script src="{% static 'js/shadcn-table.js' %}"></script>
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'js/sidebarmenu.js' %}"></script>
+    <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
+    <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
+    <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
+    <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
+    <script src="{% static 'js/shadcn-table.js' %}"></script>
 
-        <!-- Toggle admissions-table/admission-form form -->
-        <script>
-                            document.getElementById("new-admission").addEventListener("click", function (e) {
-                                e.preventDefault();
-                                document.getElementById("admissions-table").classList.add("hidden");
-                                document.getElementById("admissions-form").classList.remove("hidden");
-                            });
+    <script>
+            document.addEventListener("DOMContentLoaded", () => {
+                const dialog = document.getElementById("application-dialog");
+                const openButton = document.getElementById("application-dialog-open");
+                const closeButtons = document.querySelectorAll("[data-application-dialog-close]");
 
-                            document.getElementById("back-button").addEventListener("click", function (e) {
-                                e.preventDefault();
-                                document.getElementById("admissions-table").classList.remove("hidden");
-                                document.getElementById("admissions-form").classList.add("hidden");
-                            });
-        </script>
-        <script>
+                const setDialogOpen = (isOpen) => {
+                    dialog.classList.toggle("hidden", !isOpen);
+                    dialog.classList.toggle("flex", isOpen);
+                    openButton.setAttribute("aria-expanded", String(isOpen));
+                    document.body.classList.toggle("overflow-hidden", isOpen);
+
+                    if (isOpen) {
+                        const firstField = dialog.querySelector("input, textarea");
+                        if (firstField) {
+                            firstField.focus();
+                        }
+                    } else {
+                        openButton.focus();
+                    }
+                };
+
+                openButton.addEventListener("click", () => setDialogOpen(true));
+                closeButtons.forEach((button) => {
+                    button.addEventListener("click", () => setDialogOpen(false));
+                });
+                document.addEventListener("keydown", (event) => {
+                    if (event.key === "Escape" && !dialog.classList.contains("hidden")) {
+                        setDialogOpen(false);
+                    }
+                });
+
+                if (window.ShadcnTable) {
+                    new ShadcnTable({
+                        tableSelector: "#application-table",
+                        pageSize: 10,
+                        searchPlaceholder: "Search application by user, email or review...",
+                    });
+                }
+            });
+    </script>
+    <script>
                             document.addEventListener("DOMContentLoaded", function () {
                                 const institutionSelect = document.getElementById("institution");
                                 const programSelect = document.getElementById("program");
@@ -344,16 +340,16 @@
                                     }
                                 });
                             });
-        </script>
+    </script>
 
-        <script>
-                            document.addEventListener("DOMContentLoaded", () => {
-                                new ShadcnTable({
-                                    tableSelector: "#user-applications-table",
-                                    pageSize: 10,
-                                    searchPlaceholder: "Search applications...",
-                                });
-                            });
-        </script>
-    </body>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            new ShadcnTable({
+                tableSelector: "#user-applications-table",
+                pageSize: 10,
+                searchPlaceholder: "Search applications...",
+            });
+        });
+    </script>
+</body>
 </html>
