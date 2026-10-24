@@ -26,7 +26,7 @@
         <link href="{% static 'css/input.css' %}" rel="stylesheet">
         <link href="{% static 'css/output.css' %}" rel="stylesheet">
     </head>
-    <body class="bg-white text-slate-900 font-sans">
+    <body>
         <div class="lg:mx-32">
             <!-- Header -->
             <header class="absolute inset-x-0 top-0 z-50 lg:mx-32">
@@ -37,12 +37,12 @@
                             <span class="sr-only">Hamrocollege</span>
                             <img src="{% static 'images/logos/logo.png' %}"
                                  class="h-7 w-auto block dark:hidden"
-                                 alt="Hamrocollege Light Logo" />
+                                 alt="Hamrocollege Logo" />
                         </a>
                     </div>
                     <div class="flex lg:hidden">
                         <button type="button"
-                                class="-m-2.5 inline-flex items-center justify-center rounded-md p-2.5 text-gray-700">
+                                class="-m-2.5 inline-flex items-center justify-center rounded-xs p-2.5 text-gray-700">
                             <span class="sr-only">Open main menu</span>
                             <svg class="size-6"
                                  fill="none"
@@ -57,11 +57,11 @@
                     </div>
                     <div class="hidden lg:flex lg:gap-x-12">
                         <a onclick="scrollToSection('about')"
-                           class="text-sm/6 font-semibold text-gray-900 hover:tracking-widest transition-all duration-500 hover:text-indigo-600 cursor-pointer">About</a>
+                           class="text-sm/6 font-semibold text-gray-500 hover:text-gray-800 cursor-pointer">About</a>
                         <a onclick="scrollToSection('institutions')"
-                           class="text-sm/6 font-semibold text-gray-900 hover:tracking-widest transition-all duration-500 hover:text-indigo-600 cursor-pointer">Institutions</a>
+                           class="text-sm/6 font-semibold text-gray-500 hover:text-gray-800 cursor-pointer">Institutions</a>
                         <a onclick="scrollToSection('courses')"
-                           class="text-sm/6 font-semibold text-gray-900 hover:tracking-widest transition-all duration-500 hover:text-indigo-600 cursor-pointer">Courses</a>
+                           class="text-sm/6 font-semibold text-gray-500 hover:text-gray-800 cursor-pointer">Courses</a>
                     </div>
                     <div class="hidden lg:flex lg:flex-1 lg:justify-end">
                         <a href="{% url 'authentication' %}"
@@ -88,7 +88,7 @@
                                      src="https://tailwindui.com/plus/img/logos/mark.svg?color=indigo&shade=600"
                                      alt="">
                             </a>
-                            <button type="button" class="-m-2.5 rounded-md p-2.5 text-gray-700">
+                            <button type="button" class="-m-2.5 rounded-xs p-2.5 text-gray-700">
                                 <span class="sr-only">Close menu</span>
                                 <svg class="size-6"
                                      fill="none"
@@ -105,15 +105,15 @@
                             <div class="-my-6 divide-y divide-gray-500/10">
                                 <div class="space-y-2 py-6">
                                     <a onclick="scrollToSection('about')"
-                                       class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold cursor-pointer text-gray-900 hover:bg-gray-50">About</a>
+                                       class="-mx-3 block rounded-xs px-3 py-2 text-base/7 font-semibold cursor-pointer text-gray-900 hover:bg-gray-50">About</a>
                                     <a onclick="scrollToSection('institutions')"
-                                       class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold cursor-pointer text-gray-900 hover:bg-gray-50">Institutions</a>
+                                       class="-mx-3 block rounded-xs px-3 py-2 text-base/7 font-semibold cursor-pointer text-gray-900 hover:bg-gray-50">Institutions</a>
                                     <a onclick="scrollToSection('courses')"
-                                       class="-mx-3 block rounded-lg px-3 py-2 text-base/7 font-semibold cursor-pointer text-gray-900 hover:bg-gray-50">Courses</a>
+                                       class="-mx-3 block rounded-xs px-3 py-2 text-base/7 font-semibold cursor-pointer text-gray-900 hover:bg-gray-50">Courses</a>
                                 </div>
                                 <div class="py-6">
                                     <a href="{% url 'authentication' %}"
-                                       class="-mx-3 block rounded-lg px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Log
+                                       class="-mx-3 block rounded-xs px-3 py-2.5 text-base/7 font-semibold text-gray-900 hover:bg-gray-50">Log
                                     in</a>
                                 </div>
                             </div>
@@ -131,7 +131,7 @@
                     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-4 relative">
                         <div class="lg:px-4 flex items-center">
                             <div class="data w-full">
-                                <h2 class="font-manrope font-bold text-xl lg:text-2xl text-black mb-4 max-lg:text-center relative">How we started?</h2>
+                                <h2 class="font-semibold text-xl text-black mb-4 max-lg:text-center relative">How we started?</h2>
                                 <p class="font-normal text-base leading-8 text-gray-600 text-justify mx-auto mb-10">
                                     Hamrocollege was established in 2024 A.D. by a group of students for helping all Nepali
                                     students in informed decision-making. The response and feedback received from invaluable
@@ -150,7 +150,7 @@
                                     'World Summit Youth Award' for promoting education in Nepal in the category "Education
                                     for All".
                                 </p>
-                                <h2 class="font-manrope font-bold text-xl lg:text-2xl text-black mb-4 text-right relative">Our Approach</h2>
+                                <h2 class="font-semibold text-xl text-black mb-4 text-right relative">Our Approach</h2>
                                 <p class="font-normal text-base leading-8 text-gray-600 text-justify mx-auto">
                                     Since its very inception Hamrocollege is helping millions of students by providing
                                     comprehensive, accurate, timely, and unbiased information regarding education like
@@ -165,9 +165,9 @@
                 <section class="pt-20 relative">
                     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div class="flex flex-col gap-5 xl:gap-8 lg:flex-row lg:justify-between">
-                            <div class="w-full max-lg:max-w-2xl mx-auto lg:mx-0 lg:w-1/3 bg-white p-6 rounded-2xl shadow-md shadow-gray-100">
+                            <div class="w-full max-lg:max-w-2xl mx-auto lg:mx-0 lg:w-1/3 bg-white p-6 rounded-xs shadow-md shadow-gray-100">
                                 <div class="flex gap-5">
-                                    <div class="font-manrope text-2xl font-bold text-indigo-600">100+</div>
+                                    <div class="font-manrope text-2xl font-semibold text-gray-600">100+</div>
                                     <div class="flex-1 text-justify">
                                         <h4 class="text-xl text-gray-900 font-semibold mb-2">Institutions Involved</h4>
                                         <p class="text-xs text-gray-500 leading-5">
@@ -177,9 +177,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="w-full max-lg:max-w-2xl mx-auto lg:mx-0 lg:w-1/3 bg-white p-6 rounded-2xl shadow-md shadow-gray-100">
+                            <div class="w-full max-lg:max-w-2xl mx-auto lg:mx-0 lg:w-1/3 bg-white p-6 rounded-xs shadow-md shadow-gray-100">
                                 <div class="flex gap-5">
-                                    <div class="font-manrope text-2xl font-bold text-indigo-600">2500+</div>
+                                    <div class="font-manrope text-2xl font-semibold text-gray-600">2500+</div>
                                     <div class="flex-1 text-justify">
                                         <h4 class="text-xl text-gray-900 font-semibold mb-2">Successful Admissions</h4>
                                         <p class="text-xs text-gray-500 leading-5">
@@ -189,9 +189,9 @@
                                     </div>
                                 </div>
                             </div>
-                            <div class="w-full max-lg:max-w-2xl mx-auto lg:mx-0 lg:w-1/3 bg-white p-6 rounded-2xl shadow-md shadow-gray-100">
+                            <div class="w-full max-lg:max-w-2xl mx-auto lg:mx-0 lg:w-1/3 bg-white p-6 rounded-xs shadow-md shadow-gray-100">
                                 <div class="flex gap-5">
-                                    <div class="font-manrope text-2xl font-bold text-indigo-600">625+</div>
+                                    <div class="font-manrope text-2xl font-semibold text-gray-600">625+</div>
                                     <div class="flex-1 text-justify">
                                         <h4 class="text-xl text-gray-900 font-semibold mb-2">Projects Completed</h4>
                                         <p class="text-xs text-gray-500 leading-5">
@@ -204,7 +204,7 @@
                         </div>
                         <!-- <div class="relative flex justify-center mt-32">
 						<div class="relative w-96 transition-all duration-500 focus-within:w-full">
-							<input name="search" class="text-center text-sm rounded-xl shadow-lg border-gray-300 px-10 py-3.5 2 w-full transition-all outline-none focus:ring-1 focus:ring-gray-500 focus:border-gray-500" placeholder="Search for institutions and courses ..."/>
+							<input name="search" class="text-center text-sm rounded-xs shadow-lg border-gray-300 px-10 py-3.5 2 w-full transition-all outline-none focus:ring-1 focus:ring-gray-500 focus:border-gray-500" placeholder="Search for institutions and courses ..."/>
 							<div class="absolute inset-y-0 right-4 flex items-center pointer-events-none">
 								<svg class="size-5 text-gray-500" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
 									<path d="m21 21-5.197-5.197m0 0A7.5 7.5 0 1 0 5.196 5.196a7.5 7.5 0 0 0 10.607 10.607Z" stroke-linejoin="round" stroke-linecap="round"></path>
@@ -219,22 +219,21 @@
                     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
                         <div class="w-full mb-8 text-center">
                             <h2 class="text-pretty text-lg font-medium tracking-tight text-primary-text">
-                                Most Viewed<span class="text-4xl font-semibold text-transparent bg-clip-text bg-gradient-to-tr from-indigo-600 to-violet-600">
-                                Institutions</span>
+                                Most Viewed<span class="text-4xl font-semibold text-gray-500"> Institutions</span>
                             </h2>
                         </div>
                         <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                             {% for institution in trending_institutions|slice:":5" %}
                                 <a href="{% url 'institution-details' institution.id %}"
-                                   class="max-w-96 bg-white mx-auto transform transition-all duration-[800ms] rounded-2xl shadow-md shadow-gray-100 hover:translate-x-2 hover:-translate-y-2 hover:shadow-lg">
+                                   class="max-w-96 bg-white mx-auto rounded-xs shadow-sm">
                                     <div class="w-full max-w-sm">
                                         <img src="{% if institution.Cover_Photo %}{{ institution.Cover_Photo.url }}{% else %}{{ 'default-cover.jpg' }}{% endif %}"
                                              alt="cream image"
-                                             class="min-h-[100px] rounded-t-xl object-cover">
+                                             class="min-h-[100px] rounded-xs object-cover">
                                     </div>
                                     <div class="mt-5 px-2 pb-5">
-                                        <h6 class="font-medium text-base text-black">{{ institution.name }}</h6>
-                                        <h6 class="mt-3 font-semibold text-sm text-transparent bg-clip-text bg-gradient-to-tr from-indigo-600 to-violet-600">
+                                        <h6 class="font-medium text-base text-gray-800">{{ institution.name }}</h6>
+                                        <h6 class="mt-3 font-medium text-sm text-gray-500">
                                             {% if institution.affiliation == "foreign" %}
                                                 {{ institution.Foreign_University_Name }}
                                             {% else %}
@@ -266,7 +265,7 @@
                             <div class="w-full lg:w-2/5">
                                 <span class="text-lg text-primary-text font-medium mb-4 block">Popular</span>
                                 <h2 class="text-pretty text-3xl font-semibold tracking-tight text-primary-text sm:text-4xl">
-                                    <span class="text-transparent bg-clip-text bg-gradient-to-tr from-indigo-600 to-violet-600">Courses</span>
+                                    <span class="text-gray-500">Courses</span>
                                     in Nepal
                                 </h2>
                             </div>
@@ -279,13 +278,11 @@
                                     </div>
                                 </div>
                                 {% for course in courses|slice:"5" %}
-                                    <swiper-slide class="border-[1.7px] border-[#656565] p-5 items-start justify-center cursor-pointer rounded-3xl transform transition-all duration-300 ease-in-out hover:scale-100 hover:translate-z-10 group flex flex-col">
-                                    <div class="glow-effect rounded-3xl -z-50 absolute inset-0 pointer-events-none opacity-0"></div>
+                                    <swiper-slide class="border-[1.7px] border-[#656565] p-5 items-start justify-center cursor-pointer rounded-xs transform transition-all duration-300 ease-in-out hover:scale-100 hover:translate-z-10 group flex flex-col">
+                                    <div class="glow-effect rounded-xs -z-50 absolute inset-0 pointer-events-none opacity-0"></div>
                                     <a href="{% url 'course-details' course.id %}">
                                         <h6 class="font-medium text-base text-black">{{ course.name }}</h6>
-                                        <h6 class="mt-3 font-semibold text-sm text-transparent bg-clip-text bg-gradient-to-tr from-indigo-600 to-violet-600">
-                                            {{ course.year }} Years
-                                        </h6>
+                                        <h6 class="mt-3 font-semibold text-sm text-gray-500">{{ course.year }} Years</h6>
                                     </a>
                                     </swiper-slide>
                                 {% endfor %}
@@ -297,12 +294,10 @@
                 <!-- Testimonials -->
                 <section class="py-11">
                     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-                        <h2 class="mb-8 font-manrope font-semibold text-3xl min-[400px]:text-3xl text-black max-lg:text-center flex-grow">
-                            Testimonials
-                        </h2>
+                        <h2 class="mb-8 font-manrope font-semibold text-3xl min-[400px]:text-3xl text-black max-lg:text-center flex-grow">Testimonials</h2>
                         <div class="text-justify columns-1 md:columns-2 xl:columns-3 gap-7 lg:mb-10 mb-8">
                             {% for feedback in feedbacks %}
-                                <div class="break-inside-avoid mb-8 bg-white p-6 rounded-2xl shadow-md shadow-gray-100 cursor-pointer hover:transform hover:scale-105 transition-transform duration-[800ms]">
+                                <div class="break-inside-avoid mb-8 bg-white p-6 rounded-xs shadow-md shadow-gray-100 cursor-pointer hover:transform hover:scale-105 transition-transform duration-[800ms]">
                                     <p class="h-auto max-w-full text-sm leading-7 font-medium">" {{ feedback.review }} "</p>
                                     <div class="flex items-center gap-1 mt-3">
                                         <svg xmlns="http://www.w3.org/2000/svg"
@@ -335,10 +330,6 @@
                                 extensive search engine for the students, parents, and education industry players who are
                                 seeking information on higher education sector in Nepal.
                             </p>
-                            <a href="{% url 'index' %}"
-                               class="py-2.5 cursor-pointer px-5 h-9 block w-fit bg-gradient-to-tr from-indigo-600 to-violet-600 group rounded-full shadow-sm text-xs text-white mx-auto transition-all duration-500 hover:from-indigo-700 hover:to-violet-700 lg:mx-0">
-                                Contact us
-                            </a>
                         </div>
                         <div class="lg:mx-auto">
                             <h4 class="text-base text-gray-900 font-medium mb-7">Site Map</h4>
@@ -407,7 +398,7 @@
 			<img src="{% static '/images/banners/thelondoncollege.gif' %}" alt="Ad">
 		</div>		 -->
             <button id="back-to-top"
-                    class="hidden fixed bottom-3.5 right-4 border border-gray-500 bg-gradient-to-tr from-indigo-600 to-violet-600 group transition-all duration-500 hover:bg-gradient-to-tr hover:from-indigo-700 hover:to-violet-700 text-white p-2 rounded-md shadow-lg">
+                    class="hidden fixed bottom-3.5 right-4 border border-gray-500 bg-gradient-to-tr from-indigo-600 to-violet-600 group transition-all duration-500 hover:bg-gradient-to-tr hover:from-indigo-700 hover:to-violet-700 text-white p-2 rounded-xs shadow-lg">
                 <svg xmlns="http://www.w3.org/2000/svg"
                      fill="none"
                      viewBox="0 0 24 24"

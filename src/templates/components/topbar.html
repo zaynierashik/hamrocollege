@@ -1,0 +1,86 @@
+{% load static %}
+<header class="studio-topbar">
+    <div class="studio-topbar-left">
+        <button class="studio-sidebar-toggle xl:hidden"
+                type="button"
+                data-hs-overlay="#application-sidebar-brand"
+                aria-controls="application-sidebar-brand"
+                aria-label="Toggle navigation">
+            <i class="bx bx-menu"></i>
+        </button>
+        <nav class="studio-breadcrumb hidden sm:flex" aria-label="Breadcrumb">
+            <span>
+                {% if profile == "admin" %}
+                    Admin
+                {% elif profile == "institution" %}
+                    Institution
+                {% else %}
+                    User
+                {% endif %}
+            </span>
+            <span class="studio-breadcrumb-sep"><i class="bx bx-chevron-right text-sm"></i></span>
+            <span class="studio-breadcrumb-current">
+                {% if profile == "admin" %}
+                    {% if request.path == "/dashboard/" %}Dashboard{% elif request.path == "/user/" %}Users{% elif request.path == "/institution/" %}Institutions{% elif request.path == "/course/" %}Courses{% elif request.path == "/feedback/" %}Feedback{% elif request.path == "/system-user/" %}System Users{% elif request.path == "/admin-profile/" %}Profile{% else %}Admin Panel{% endif %}
+                {% elif profile == "institution" %}
+                    {% if request.path == "/institution-dashboard/" %}Dashboard{% elif request.path == "/institution-profile/" %}Profile{% elif request.path == "/programs/" %}Courses{% elif request.path == "/admission/" %}Admissions{% elif request.path == "/feedback/" %}Feedback{% else %}Institution Panel{% endif %}
+                {% else %}
+                    {% if request.path == "/userpage/" %}Dashboard{% elif request.path == "/institutions/" %}Institutions{% elif request.path == "/courses/" %}Courses{% elif request.path == "/applications/" %}Applications{% elif request.path == "/feedbacks/" %}Feedback{% elif request.path == "/chat/" %}HamroBot{% elif request.path == "/profile/" %}Profile{% else %}User Panel{% endif %}
+                {% endif %}
+            </span>
+        </nav>
+    </div>
+    <div class="studio-topbar-right">
+        <button class="studio-icon-btn" type="button" title="Notifications" aria-label="Notifications">
+            <i class="bx bx-bell"></i>
+        </button>
+        <div class="hs-dropdown relative inline-flex [--placement:bottom-right]">
+            <button class="hs-dropdown-toggle flex items-center gap-2.5 rounded-md px-2 py-1.5 transition-colors hover:bg-slate-100"
+                    type="button"
+                    aria-label="Open profile menu">
+                {% if profile == "institution" %}
+                    <img class="studio-avatar"
+                         src="{% static 'images/profile/user-1.jpg' %}"
+                         alt="Institution Admin" />
+                {% endif %}
+                <div class="hidden text-left lg:block">
+                    {% if profile == "admin" %}
+                        <p class="text-xs leading-tight text-slate-500">{{ admin.email|default:'admin@hamrocollege.com' }}</p>
+                        <p class="text-sm font-medium leading-tight text-slate-700">{{ admin.name|default:'System Admin' }}</p>
+                    {% elif profile == "institution" %}
+                        <p class="text-sm font-semibold text-gray-700">{{ institution.admin|default:'Institution Admin' }}</p>
+                        <p class="text-xs text-gray-500">{{ institution.email|default:'admin@institution.com' }}</p>
+                    {% else %}
+                        <p class="text-xs leading-tight text-slate-500">{{ user.email|default:'user@example.com' }}</p>
+                        <p class="text-sm font-medium leading-tight text-slate-700">{{ user.name|default:'User' }}</p>
+                    {% endif %}
+                </div>
+                <i class="bx bx-chevron-down hidden text-sm text-slate-400 lg:block"></i>
+            </button>
+            <div class="hs-dropdown-menu studio-dropdown transition-[opacity,margin] hs-dropdown-open:opacity-100 z-[12] mt-1.5 hidden opacity-0"
+                 aria-labelledby="hs-dropdown-custom-icon-trigger">
+                {% if profile == "admin" %}
+                    <a href="{% url 'admin-profile' %}" class="studio-dropdown-item">
+                {% elif profile == "institution" %}
+                    <a href="{% url 'institution-admin-profile' %}" class="studio-dropdown-item">
+                {% else %}
+                    <a href="{% url 'profile' %}" class="studio-dropdown-item">
+                {% endif %}
+                    <i class="bx bx-user text-base"></i>
+                    My Profile
+                </a>
+                <hr class="my-1 border-slate-100" />
+                {% if profile == "admin" %}
+                    <a href="{% url 'admin-logout' %}" class="studio-dropdown-item danger">
+                {% elif profile == "institution" %}
+                    <a href="{% url 'institution-logout' %}" class="studio-dropdown-item danger">
+                {% else %}
+                    <a href="{% url 'logout' %}" class="studio-dropdown-item danger">
+                {% endif %}
+                    <i class="bx bx-log-out text-base"></i>
+                    {% if profile == "institution" %}Logout{% else %}Sign Out{% endif %}
+                </a>
+            </div>
+        </div>
+    </div>
+</header>
