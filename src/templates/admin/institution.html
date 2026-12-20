@@ -114,9 +114,20 @@
                 </div>
             </div>
         </main>
+
         <!-- Toast notifications -->
         <div id="toast-container"
              class="fixed top-5 right-5 z-50 space-y-2 hidden"></div>
+
+        <script src="{% static 'js/dashboard.js' %}"></script>
+        <script src="{% static 'js/sidebarmenu.js' %}"></script>
+        <script src="{% static 'libs/jquery/dist/jquery.min.js' %}"></script>
+        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
+        <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
+        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
+        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
+        <script src="{% static 'js/shadcn-table.js' %}"></script>
+
         <script>
             function showToast(message, type = "success") {
                 const typeMap = {
@@ -182,13 +193,7 @@
                 });
             });
         </script>
-        <script src="{% static 'js/dashboard.js' %}"></script>
-        <script src="{% static 'js/sidebarmenu.js' %}"></script>
-        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
-        <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
-        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
-        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
-        <script src="{% static 'js/shadcn-table.js' %}"></script>
+
         <script>
             document.addEventListener("DOMContentLoaded", () => {
                 new ShadcnTable({

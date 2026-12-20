@@ -259,12 +259,8 @@
                                                                         </span>
                                                                     </label>
                                                                 </div>
-                                                                <div id="logo-preview-wrap"
-                                                                     class="logo-preview-wrap"
-                                                                     aria-live="polite">
-                                                                    <img id="logo-preview-image"
-                                                                         class="logo-preview-image"
-                                                                         alt="Logo preview" />
+                                                                <div id="logo-preview-wrap" class="logo-preview-wrap" aria-live="polite">
+                                                                    <img id="logo-preview-image" class="logo-preview-image" alt="Logo preview" />
                                                                 </div>
                                                             </div>
                                                             <input type="file"
@@ -274,12 +270,12 @@
                                                                    class="sr-only"
                                                                    onchange="updateLogoFileName(this)"
                                                                    {% if not admin_institution or not admin_institution.logo %}required{% endif %} />
-                                                            <span id="logo-file-name"
-                                                                  class="logo-file-name">No file selected</span>
+                                                            <span id="logo-file-name" class="logo-file-name">No file selected</span>
                                                         </div>
                                                     </div>
                                                     <div>
-                                                        <label for="name" class="text-sm font-medium text-gray-700">Institution Name <span class="text-red-500">*</span></label>
+                                                        <label for="name"
+                                                               class="text-sm font-medium text-gray-700">Institution Name <span class="text-red-500">*</span></label>
                                                         <input type="text"
                                                                name="name"
                                                                id="name"
@@ -298,7 +294,7 @@
                                                             <option value="">Choose affiliation</option>
                                                             {% for affiliation in affiliation_choices %}
                                                                 <option value="{{ affiliation.0 }}"
-                                                                        {% if form_data and form_data.affiliation="" ="affiliation.0" %}selected{% elif admin_institution and admin_institution.affiliation="" ="affiliation.0" %}selected{% endif %}>
+                                                                        {% if form_data and form_data.affiliation == affiliation.0 %} selected {% elif admin_institution and admin_institution.affiliation == affiliation.0 %} selected {% endif %}>
                                                                     {{ affiliation.1 }}
                                                                 </option>
                                                             {% endfor %}
@@ -316,14 +312,11 @@
                                                     <div class="md:col-span-3">
                                                         <label for="province"
                                                                class="text-sm font-medium text-gray-700">Province <span class="text-red-500">*</span></label>
-                                                        <select name="province"
-                                                                id="province"
-                                                                class="studio-select mt-1"
-                                                                required>
+                                                        <select name="province" id="province" class="studio-select mt-1" required>
                                                             <option value="">Choose province</option>
                                                             {% for province in provinces %}
                                                                 <option value="{{ province.0 }}"
-                                                                        {% if form_data and form_data.province="" ="province.0" %}selected{% elif admin_institution and admin_institution.province="" ="province.0" %}selected{% endif %}>
+                                                                        {% if form_data and form_data.province == province.0 %} selected {% elif admin_institution and admin_institution.province == province.0 %} selected {% endif %}>
                                                                     {{ province.1 }}
                                                                 </option>
                                                             {% endfor %}
@@ -357,8 +350,7 @@
                                                                required />
                                                     </div>
                                                     <div class="col-span-2">
-                                                        <label for="website"
-                                                               class="text-sm font-medium text-gray-700">Website</label>
+                                                        <label for="website" class="text-sm font-medium text-gray-700">Website</label>
                                                         <input type="url"
                                                                name="website"
                                                                id="website"
@@ -379,13 +371,13 @@
                                             <div>
                                                 <div class="space-y-4">
                                                     <div>
-                                                        <label for="overview" class="text-sm font-medium text-gray-700">About Institution <span class="text-red-500">*</span></label>
+                                                        <label for="overview"
+                                                               class="text-sm font-medium text-gray-700">About Institution <span class="text-red-500">*</span></label>
                                                         <textarea name="overview" id="overview" rows="4" class="studio-textarea mt-1" placeholder="Tell us about your institution..." required>
 {% if form_data %}{{ form_data.overview }}{% elif admin_institution %}{{ admin_institution.overview }}{% endif %}</textarea>
                                                     </div>
                                                     <div>
-                                                        <label for="message"
-                                                               class="text-sm font-medium text-gray-700">Principal Message</label>
+                                                        <label for="message" class="text-sm font-medium text-gray-700">Principal Message</label>
                                                         <textarea name="message" id="message" rows="4" class="studio-textarea mt-1" placeholder="Message from the principal...">
 {% if form_data %}{{ form_data.message }}{% elif admin_institution %}{{ admin_institution.message }}{% endif %}</textarea>
                                                     </div>
