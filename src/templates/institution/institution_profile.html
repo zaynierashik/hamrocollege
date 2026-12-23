@@ -4,7 +4,7 @@
     <head>
         <meta charset="UTF-8" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Institution Profile</title>
+        <title>Institution Dashboard</title>
         <link rel="apple-touch-icon"
               sizes="180x180"
               href="{% static 'favicon/apple-touch-icon.png' %}" />
@@ -17,10 +17,16 @@
               sizes="16x16"
               href="{% static 'favicon/favicon-16x16.png' %}" />
         <link rel="manifest" href="{% static 'favicon/site.webmanifest' %}" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@200..800&display=swap"
+              rel="stylesheet" />
+        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
+              rel="stylesheet" />
         <link href="{% static 'css/input.css' %}" rel="stylesheet" />
         <link href="{% static 'css/output.css' %}" rel="stylesheet" />
-        <link href="{% static 'css/theme.css' %}" rel="stylesheet" />
         <link href="{% static 'css/admin-studio.css' %}" rel="stylesheet" />
+
         <style>
             .step-content {
                 display: none;
@@ -195,21 +201,15 @@
                 }
             }
         </style>
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link href="https://fonts.googleapis.com/css2?family=Fustat:wght@200..800&display=swap"
-              rel="stylesheet" />
-        <link href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css"
-              rel="stylesheet" />
     </head>
-    <body class="bg-slate-50 text-slate-900 font-sans">
+    <body class="bg-slate-50 text-slate-900">
         <main class="studio-main">
             <div id="main-wrapper" class="flex">
                 {% include "components/institution_sidebar.html" %}
-                <div class="w-full page-wrapper overflow-hidden xl:pl-[250px]">
+                <div class="w-full page-wrapper overflow-hidden xl:pl-[252px]">
                     {% include "components/institution_header.html" %}
-                    <main class="h-full overflow-y-auto max-w-full pb-6">
-                        <div class="container full-container xl:px-5 px-4">
+                    <main class="h-full overflow-y-auto max-w-full">
+                        <div class="full-container xl:px-6 px-4">
                             <section class="studio-content-wrap">
                                 <div class="studio-panel-head mb-7">
                                     <div>
@@ -415,6 +415,15 @@
                 </div>
             </div>
         </main>
+
+        <script src="{% static 'js/dashboard.js' %}"></script>
+        <script src="{% static 'libs/jquery/dist/jquery.min.js' %}"></script>
+        <script src="{% static 'js/sidebarmenu.js' %}"></script>
+        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
+        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
+        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
+        <script src="{% static 'libs/apexcharts/dist/apexcharts.min.js' %}"></script>
+
         <script>
             let currentStep = 1;
             const totalSteps = 3;

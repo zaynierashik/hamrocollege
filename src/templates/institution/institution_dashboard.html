@@ -25,82 +25,119 @@
               rel="stylesheet" />
         <link href="{% static 'css/input.css' %}" rel="stylesheet" />
         <link href="{% static 'css/output.css' %}" rel="stylesheet" />
-        <link href="{% static 'css/theme.css' %}" rel="stylesheet" />
         <link href="{% static 'css/admin-studio.css' %}" rel="stylesheet" />
-        <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
     </head>
-    <body class="bg-slate-50 text-slate-900 font-sans">
+    <body class="bg-slate-50 text-slate-900">
         <main class="studio-main">
             <div id="main-wrapper" class="flex">
                 {% include "components/institution_sidebar.html" %}
-                <div class="w-full page-wrapper overflow-hidden xl:pl-[250px]">
+                <div class="w-full page-wrapper overflow-hidden xl:pl-[252px]">
                     {% include "components/institution_header.html" %}
-                    <main class="h-full overflow-y-auto max-w-full pb-6">
-                        <div class="container full-container xl:px-5 px-4">
-                            <section class="space-y-6">
-                                <header>
-                                    <h1 class="text-2xl font-bold text-slate-900">Good morning, {{ institution.admin|default:'Institution Admin' }}</h1>
-                                    <p class="text-sm text-slate-500 mt-1">Here is what is happening with your institution today.</p>
-                                </header>
-                                <section class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-                                        <div class="flex items-center gap-3 mb-3">
-                                            <span class="w-9 h-9 rounded-lg bg-blue-50 flex items-center justify-center text-blue-600">
-                                                <i class="bx bx-group text-xl"></i>
-                                            </span>
-                                            <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Total Students</h4>
+                    <main class="h-full overflow-y-auto max-w-full">
+                        <div class="full-container xl:px-6 px-4">
+                            <!-- Page header -->
+                            <div class="studio-page-header">
+                                <div>
+                                    <h1 class="studio-page-title"><span id="greeting">Good morning</span>, {{ institution.admin.name|default:'Admin' }}</h1>
+                                </div>
+                                <div class="flex items-center gap-2">
+                                    <span class="studio-badge studio-badge-slate" id="current-date">—</span>
+                                </div>
+                            </div>
+
+                            <!-- Stat cards -->
+                            <div class="grid grid-cols-3 gap-4 mb-6">
+                                <div class="studio-stat-card">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="studio-stat-icon indigo">
+                                            <i class="bx bx-group"></i>
                                         </div>
-                                        <p id="metricStudents"
-                                           class="text-3xl font-bold text-slate-900">{{ total_students|default:0 }}</p>
-                                        <span class="text-xs text-slate-400 mt-1 block">Current enrollment summary</span>
+                                        <span class="studio-badge studio-badge-indigo">Live</span>
                                     </div>
-                                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-                                        <div class="flex items-center gap-3 mb-3">
-                                            <span class="w-9 h-9 rounded-lg bg-violet-50 flex items-center justify-center text-violet-600">
-                                                <i class="bx bx-book-open text-xl"></i>
-                                            </span>
-                                            <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Active Courses</h4>
+                                    <p class="text-2xl font-bold text-slate-900 tracking-tight"
+                                       id="metricUsers">0</p>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">Enrolled Students</p>
+                                    <p class="text-xs text-slate-400 mt-1">Current enrollment summary</p>
+                                </div>
+                                <div class="studio-stat-card">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="studio-stat-icon emerald">
+                                            <i class="bx bx-book-open"></i>
                                         </div>
-                                        <p id="metricCourses"
-                                           class="text-3xl font-bold text-slate-900">{{ total_courses|default:0 }}</p>
-                                        <span class="text-xs text-slate-400 mt-1 block">Program offerings overview</span>
+                                        <span class="studio-badge studio-badge-success">Verified</span>
                                     </div>
-                                    <div class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-                                        <div class="flex items-center gap-3 mb-3">
-                                            <span class="w-9 h-9 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600">
-                                                <i class="bx bx-time-five text-xl"></i>
-                                            </span>
-                                            <h4 class="text-sm font-semibold text-slate-500 uppercase tracking-wide">Pending Admissions</h4>
+                                    <p class="text-2xl font-bold text-slate-900 tracking-tight"
+                                       id="metricCourses">0</p>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">Courses</p>
+                                    {% comment %} <p class="text-xs text-slate-400 mt-1">Active in the platform catalog</p> {% endcomment %}
+                                </div>
+                                <div class="studio-stat-card">
+                                    <div class="flex items-center justify-between mb-3">
+                                        <div class="studio-stat-icon amber">
+                                            <i class="bx bx-file"></i>
                                         </div>
-                                        <p id="metricAdmissions"
-                                           class="text-3xl font-bold text-slate-900">{{ pending_admissions|default:0 }}</p>
-                                        <span class="text-xs text-slate-400 mt-1 block">Application pipeline status</span>
+                                        <span class="studio-badge studio-badge-warning">Pending</span>
                                     </div>
-                                </section>
-                                <section class="grid grid-cols-1 gap-4">
-                                    <article class="bg-white border border-slate-200 rounded-xl p-5 shadow-sm">
-                                        <div class="flex items-center justify-between mb-4">
-                                            <h2 class="text-base font-semibold text-slate-900">Admissions Trend</h2>
-                                            <span class="text-xs font-medium bg-slate-100 text-slate-600 rounded-full px-2.5 py-1">Monthly</span>
-                                        </div>
-                                        <div id="admissionsChart" class="min-h-[380px]"></div>
-                                    </article>
-                                </section>
-                            </section>
-                        </div>
-                    </main>
-                </div>
+                                    <p class="text-2xl font-bold text-slate-900 tracking-tight"
+                                       id="metricAdmissions">0</p>
+                                    <p class="text-sm text-slate-500 mt-1 font-medium">Admissions</p>
+                                    <p class="text-xs text-slate-400 mt-1">Application pipeline status</p>
+                                </div>
+                            </div>
+
+                            <!-- Charts row -->
+                            <div class="studio-chart-card xl:col-span-2">
+                                <div class="studio-chart-header">
+                                    <div>
+                                        <h2 class="studio-card-title">Admissions Trend</h2>
+                                    </div>
+                                    <span class="studio-chart-tag">Monthly</span>
+                                </div>
+                                <div id="admissionsChart"></div>
+                            </div>
+                        </section>
+                    </div>
+                </main>
             </div>
-        </main>
-        <script src="{% static 'js/dashboard.js' %}"></script>
-        <script src="{% static 'js/sidebarmenu.js' %}"></script>
-        <script src="{% static 'libs/jquery/dist/jquery.min.js' %}"></script>
-        <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
-        <script src="{% static 'libs/iconify-icon/dist/iconify-icon.min.js' %}"></script>
-        <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
-        <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
-        {{ admissions_data|json_script:"admissionsData" }} {{ month_labels|json_script:"monthLabels" }}
-        <script>
+        </div>
+    </main>
+
+    <script src="{% static 'js/dashboard.js' %}"></script>
+    <script src="{% static 'libs/jquery/dist/jquery.min.js' %}"></script>
+    <script src="{% static 'js/sidebarmenu.js' %}"></script>
+    <script src="{% static 'libs/simplebar/dist/simplebar.min.js' %}"></script>
+    <script src="{% static 'libs/@preline/dropdown/index.js' %}"></script>
+    <script src="{% static 'libs/@preline/overlay/index.js' %}"></script>
+    <script src="{% static 'libs/apexcharts/dist/apexcharts.min.js' %}"></script>
+
+    {{ admissions_data|json_script:"admissionsData" }} {{ month_labels|json_script:"monthLabels" }}
+    <script>
+            // Greeting
+            const hour = new Date().getHours();
+            document.getElementById("greeting").textContent = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
+            // Date
+            document.getElementById("current-date").textContent = new Date().toLocaleDateString("en-US", {
+                weekday: "short",
+                month: "short",
+                day: "numeric",
+            });
+
+            function numberFormat(value) {
+                return new Intl.NumberFormat().format(value || 0);
+            }
+
+            function statusCount(data, key) {
+                const item = data.find((entry) => entry.status === key);
+                return item ? item.count : 0;
+            }
+
+            const chartDefaults = {
+                toolbar: { show: false },
+                fontFamily: "Inter, sans-serif",
+                animations: { enabled: true, speed: 600 },
+            };
+            
             // Initialize Admissions Chart
             const admissionsData = JSON.parse(document.getElementById("admissionsData").textContent);
             const monthLabels = JSON.parse(document.getElementById("monthLabels").textContent);
@@ -155,6 +192,6 @@
                     }, 20);
                 });
             });
-        </script>
-    </body>
+    </script>
+</body>
 </html>

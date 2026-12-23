@@ -847,19 +847,16 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    width: 36px;
-    height: 36px;
-    border-radius: 8px;
-    border: 1px solid var(--studio-border);
-    background: var(--studio-surface);
+    padding: 0;
+    border: none;
+    background: transparent;
     color: var(--studio-muted);
     cursor: pointer;
     font-size: 18px;
-    transition: all 0.15s ease;
+    transition: color 0.15s ease;
 }
 
 .studio-sidebar-toggle:hover {
-    background: var(--studio-bg);
     color: var(--studio-text);
 }
 
@@ -965,12 +962,11 @@ body {
 }
 
 /* ── Content panel content panel ─────────────────────────── */
-.studio-content-wrap {
+/* .studio-content-wrap {
     background: var(--studio-surface);
     border: 1px solid var(--studio-border);
-    border-radius: 14px;
     padding: 20px;
-}
+} */
 
 /* ── Utility ──────────────────────────────────────────────── */
 .studio-divider {
