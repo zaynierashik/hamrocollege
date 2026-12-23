@@ -284,6 +284,14 @@ body {
     border-color: var(--studio-border-hover);
 }
 
+.studio-icon-btn.no-background {
+    background: transparent;
+}
+
+.studio-icon-btn.no-background:hover {
+    background: transparent;
+}
+
 /* ── Avatar ───────────────────────────────────────────────── */
 .studio-avatar {
     width: 34px;

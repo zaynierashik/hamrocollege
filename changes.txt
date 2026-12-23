@@ -10,6 +10,9 @@ General:
 Admin Portal:
 1. The offered by part is not working in edit course part.
 
+Institution Portal:
+1. Without updating institution profie, no other section should be visible in sidebar; after update, the site should always open in dashboard.
+
 User Portal:
 1. Search function in course section not working
 2. Account session not found in header in course and institution section

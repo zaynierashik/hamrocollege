@@ -354,7 +354,7 @@ def applications(request):
     user_id = request.session.get("user_id")
     user = User.objects.get(id=user_id)
 
-    institutions = Institution.objects.filter(admission=True).order_by("name")
+    institutions = Institution.objects.filter(admission=True, admin__status="approved").select_related("admin").order_by("name")
     application_list = Application.objects.filter(user=user_id).select_related("institution", "program", "program__course").order_by("-id")
 
     context = {"institutions": institutions, "applications": application_list, "user": user}
